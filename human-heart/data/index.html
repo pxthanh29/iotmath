@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hình Hộp Chữ Nhật 3D</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+
+    <style>
+      :root {
+        --bg: #0f1b2d;
+        --panel: #162236;
+        --panel2: #1e3150;
+        --accent: #f6c90e;
+        --accent2: #ff6b6b;
+        --accent3: #6bffb8;
+        --accent4: #6bc5ff;
+        --text: #e8f4fd;
+        --text-dim: #7ba3c8;
+        --l-color: #ff6b6b;
+        --w-color: #6bffb8;
+        --h-color: #f6c90e;
+        --border-r: 16px;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: 'Nunito', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* ===== HEADER ===== */
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 10px 24px;
+        background: linear-gradient(135deg, #162236 0%, #1e3150 100%);
+        border-bottom: 2px solid rgba(246,201,14,0.3);
+        flex-shrink: 0;
+      }
+      header h1 {
+        font-family: 'Baloo 2', cursive;
+        font-size: 1.5rem;
+        color: var(--accent);
+        letter-spacing: 1px;
+        text-shadow: 0 0 20px rgba(246,201,14,0.4);
+      }
+      .star { font-size: 1.4rem; animation: spin-star 3s linear infinite; }
+      @keyframes spin-star {
+        0%,100%{transform:rotate(0deg) scale(1)} 50%{transform:rotate(180deg) scale(1.2)}
+      }
+
+      /* ===== MAIN LAYOUT ===== */
+      .main {
+        display: flex;
+        flex: 1;
+        overflow: hidden;
+        gap: 0;
+      }
+
+      /* ===== LEFT PANEL ===== */
+      .left-panel {
+        width: 340px;
+        flex-shrink: 0;
+        background: var(--panel);
+        border-right: 1px solid rgba(255,255,255,0.07);
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        overflow-y: auto;
+        padding: 16px 14px;
+      }
+
+      .section-title {
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text-dim);
+        margin-bottom: 10px;
+        margin-top: 4px;
+      }
+
+      /* ===== SLIDERS ===== */
+      .slider-group { margin-bottom: 20px; }
+
+      .slider-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .slider-dot {
+        width: 12px; height: 12px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .slider-label {
+        font-size: 0.9rem;
+        font-weight: 700;
+        min-width: 20px;
+      }
+      .slider-label.l { color: var(--l-color); }
+      .slider-label.w { color: var(--w-color); }
+      .slider-label.h { color: var(--h-color); }
+
+      .slider-value {
+        margin-left: auto;
+        font-size: 0.85rem;
+        font-weight: 800;
+        background: var(--panel2);
+        padding: 2px 8px;
+        border-radius: 6px;
+        min-width: 36px;
+        text-align: center;
+      }
+
+      input[type=range] {
+        -webkit-appearance: none;
+        width: 100%;
+        height: 6px;
+        border-radius: 3px;
+        outline: none;
+        cursor: pointer;
+        margin: 4px 0 0 0;
+      }
+      input[type=range].range-l { background: linear-gradient(to right, var(--l-color) 0%, var(--l-color) var(--p,50%), #2a3f5a var(--p,50%), #2a3f5a 100%); }
+      input[type=range].range-w { background: linear-gradient(to right, var(--w-color) 0%, var(--w-color) var(--p,50%), #2a3f5a var(--p,50%), #2a3f5a 100%); }
+      input[type=range].range-h { background: linear-gradient(to right, var(--h-color) 0%, var(--h-color) var(--p,50%), #2a3f5a var(--p,50%), #2a3f5a 100%); }
+
+      input[type=range]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 18px; height: 18px;
+        border-radius: 50%;
+        border: 2px solid white;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      }
+      input[type=range].range-l::-webkit-slider-thumb { background: var(--l-color); }
+      input[type=range].range-w::-webkit-slider-thumb { background: var(--w-color); }
+      input[type=range].range-h::-webkit-slider-thumb { background: var(--h-color); }
+
+      /* ===== ORIENTATION DISPLAY ===== */
+      .orient-group {
+        background: var(--panel2);
+        border-radius: var(--border-r);
+        padding: 12px;
+        margin-bottom: 14px;
+      }
+      .orient-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 4px 0;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+        font-size: 0.82rem;
+      }
+      .orient-row:last-child { border-bottom: none; }
+      .orient-key { color: var(--text-dim); font-weight: 600; }
+      .orient-val { font-weight: 800; color: var(--accent4); font-variant-numeric: tabular-nums; }
+
+      /* ===== DIVIDER ===== */
+      .divider {
+        height: 1px;
+        background: rgba(255,255,255,0.07);
+        margin: 6px 0 14px 0;
+      }
+
+      /* ===== CANVAS ===== */
+      #canvas-wrap {
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+      }
+
+      /* ===== RIGHT PANEL (formulas) ===== */
+      .right-panel {
+        width: 340px;
+        flex-shrink: 0;
+        background: var(--panel);
+        border-left: 1px solid rgba(255,255,255,0.07);
+        padding: 16px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        overflow-y: auto;
+      }
+
+      /* ===== FORMULA CARDS ===== */
+      .formula-card {
+        background: var(--panel2);
+        border-radius: var(--border-r);
+        padding: 12px 14px;
+        border-left: 4px solid transparent;
+        transition: transform 0.15s;
+      }
+      .formula-card:hover { transform: translateX(-2px); }
+      .formula-card.vol  { border-color: #a78bfa; }
+      .formula-card.sa   { border-color: #fb923c; }
+      .formula-card.face { border-color: #34d399; }
+
+      .formula-icon {
+        font-size: 1.4rem;
+        margin-bottom: 4px;
+      }
+      .formula-name {
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        color: var(--text-dim);
+        margin-bottom: 6px;
+      }
+      .formula-expr {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 8px;
+        line-height: 1.4;
+      }
+      .formula-expr .hl-l { color: var(--l-color); font-weight: 900; }
+      .formula-expr .hl-w { color: var(--w-color); font-weight: 900; }
+      .formula-expr .hl-h { color: var(--h-color); font-weight: 900; }
+
+      .formula-result {
+        font-family: 'Baloo 2', cursive;
+        font-size: 1.3rem;
+        font-weight: 800;
+        padding: 6px 10px;
+        border-radius: 10px;
+        text-align: center;
+      }
+      .formula-card.vol  .formula-result { background: rgba(167,139,250,0.15); color: #a78bfa; }
+      .formula-card.sa   .formula-result { background: rgba(251,146,60,0.15); color: #fb923c; }
+      .formula-card.face .formula-result { background: rgba(52,211,153,0.15); color: #34d399; }
+
+      /* ===== LEGEND ===== */
+      .legend-card {
+        background: var(--panel2);
+        border-radius: var(--border-r);
+        padding: 12px 14px;
+      }
+      .legend-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 3px 0;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+      .legend-dot {
+        width: 10px; height: 10px;
+        border-radius: 2px;
+        flex-shrink: 0;
+      }
+
+      /* ===== BADGE corner ===== */
+      .iot-badge {
+        position: absolute;
+        bottom: 12px;
+        right: 12px;
+        background: rgba(22,34,54,0.85);
+        border: 1px solid rgba(246,201,14,0.3);
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.72rem;
+        color: var(--accent);
+        font-weight: 700;
+        letter-spacing: 1px;
+        pointer-events: none;
+      }
+      .iot-dot {
+        display: inline-block;
+        width: 7px; height: 7px;
+        background: #6bffb8;
+        border-radius: 50%;
+        margin-right: 5px;
+        animation: blink 1.2s ease-in-out infinite;
+      }
+      @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+    </style>
+  </head>
+  <body>
+
+    <header>
+      <h1>Hình Hộp Chữ Nhật</h1>
+    </header>
+
+    <div class="main">
+
+      <!-- LEFT: sliders + orientation -->
+      <div class="left-panel">
+
+        <div class="section-title">🎚️ Kích thước</div>
+
+        <div class="slider-group">
+          <!-- Chiều dài -->
+          <div class="slider-row">
+            <div class="slider-dot" style="background:var(--l-color)"></div>
+            <span class="slider-label l">a</span>
+            <span style="font-size:0.78rem;color:var(--text-dim)">Chiều dài</span>
+            <span class="slider-value" id="val-l" style="color:var(--l-color)">4</span>
+          </div>
+          <input type="range" class="range-l" id="slider-l" min="1" max="8" value="4" step="0.5">
+
+          <!-- Chiều rộng -->
+          <div class="slider-row" style="margin-top:12px">
+            <div class="slider-dot" style="background:var(--w-color)"></div>
+            <span class="slider-label w">b</span>
+            <span style="font-size:0.78rem;color:var(--text-dim)">Chiều rộng</span>
+            <span class="slider-value" id="val-w" style="color:var(--w-color)">3</span>
+          </div>
+          <input type="range" class="range-w" id="slider-w" min="1" max="8" value="3" step="0.5">
+
+          <!-- Chiều cao -->
+          <div class="slider-row" style="margin-top:12px">
+            <div class="slider-dot" style="background:var(--h-color)"></div>
+            <span class="slider-label h">c</span>
+            <span style="font-size:0.78rem;color:var(--text-dim)">Chiều cao</span>
+            <span class="slider-value" id="val-h" style="color:var(--h-color)">2</span>
+          </div>
+          <input type="range" class="range-h" id="slider-h" min="1" max="8" value="2" step="0.5">
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="section-title">📡 MPU Góc quay</div>
+        <div class="orient-group">
+          <div class="orient-row">
+            <span class="orient-key">Yaw</span>
+            <span class="orient-val" id="yaw">0°</span>
+          </div>
+          <div class="orient-row">
+            <span class="orient-key">Pitch</span>
+            <span class="orient-val" id="pitch">0°</span>
+          </div>
+          <div class="orient-row">
+            <span class="orient-key">Roll</span>
+            <span class="orient-val" id="roll">0°</span>
+          </div>
+        </div>
+
+        <div class="section-title">🎨 Chú thích</div>
+        <div class="legend-card">
+          <div class="legend-row">
+            <div class="legend-dot" style="background:var(--l-color)"></div>
+            <span style="color:var(--l-color)">a</span> — Chiều dài
+          </div>
+          <div class="legend-row">
+            <div class="legend-dot" style="background:var(--w-color)"></div>
+            <span style="color:var(--w-color)">b</span> — Chiều rộng
+          </div>
+          <div class="legend-row">
+            <div class="legend-dot" style="background:var(--h-color)"></div>
+            <span style="color:var(--h-color)">c</span> — Chiều cao
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CENTER: 3D canvas -->
+      <div id="canvas-wrap">
+        <canvas id="three-canvas"></canvas>
+        <div class="iot-badge"><span class="iot-dot"></span>MPU LIVE</div>
+      </div>
+
+      <!-- RIGHT: formulas -->
+      <div class="right-panel">
+
+        <div class="section-title">📐 Công thức</div>
+
+        <!-- Thể tích -->
+        <div class="formula-card vol">
+          <div class="formula-icon">📦</div>
+          <div class="formula-name">Thể Tích</div>
+          <div class="formula-expr">
+            V = <span class="hl-l">a</span> × <span class="hl-w">b</span> × <span class="hl-h">c</span>
+          </div>
+          <div class="formula-result" id="res-vol">24</div>
+        </div>
+
+        <!-- Diện tích toàn phần -->
+        <div class="formula-card sa">
+          <div class="formula-icon">🎁</div>
+          <div class="formula-name">Diện Tích Toàn Phần</div>
+          <div class="formula-expr">
+            S = 2×(<span class="hl-l">a</span>×<span class="hl-w">b</span> + <span class="hl-w">b</span>×<span class="hl-h">c</span> + <span class="hl-l">a</span>×<span class="hl-h">c</span>)
+          </div>
+          <div class="formula-result" id="res-sa">52</div>
+        </div>
+
+        <!-- 3 diện tích mặt -->
+        <div class="formula-card face">
+          <div class="formula-icon">🟩</div>
+          <div class="formula-name">Mặt Đáy</div>
+          <div class="formula-expr">
+            S<sub>đáy</sub> = <span class="hl-l">a</span> × <span class="hl-w">b</span>
+          </div>
+          <div class="formula-result" id="res-bot">12</div>
+        </div>
+
+        <div class="formula-card face" style="border-color:#60a5fa">
+          <div class="formula-icon">🟦</div>
+          <div class="formula-name">Mặt Bên (Trước/Sau)</div>
+          <div class="formula-expr">
+            S<sub>bên</sub> = <span class="hl-l">a</span> × <span class="hl-h">c</span>
+          </div>
+          <div class="formula-result" id="res-front" style="background:rgba(96,165,250,0.15);color:#60a5fa">8</div>
+        </div>
+
+        <div class="formula-card face" style="border-color:#f472b6">
+          <div class="formula-icon">🟥</div>
+          <div class="formula-name">Mặt Bên (Trái/Phải)</div>
+          <div class="formula-expr">
+            S<sub>trái</sub> = <span class="hl-w">b</span> × <span class="hl-h">c</span>
+          </div>
+          <div class="formula-result" id="res-side" style="background:rgba(244,114,182,0.15);color:#f472b6">6</div>
+        </div>
+
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js"></script>
+    <script>
+    (function() {
+      // ========= DIMS =========
+      let L = 4, W = 3, H = 2;
+
+      // ========= THREE SETUP =========
+      const canvas = document.getElementById('three-canvas');
+      const wrap   = document.getElementById('canvas-wrap');
+
+      const scene    = new THREE.Scene();
+      scene.background = new THREE.Color(0x0f1b2d);
+
+      const camera   = new THREE.PerspectiveCamera(50, 1, 0.1, 1000);
+      camera.position.set(0, 2, 9);
+      camera.lookAt(0, 0, 0);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setPixelRatio(window.devicePixelRatio);
+
+      function resize() {
+        const w = wrap.clientWidth, h = wrap.clientHeight;
+        renderer.setSize(w, h);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      // lights
+      const dLight = new THREE.DirectionalLight(0xffffff, 1.2);
+      dLight.position.set(5, 8, 6);
+      scene.add(dLight);
+      scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+      const backLight = new THREE.DirectionalLight(0x6bc5ff, 0.4);
+      backLight.position.set(-4, -4, -4);
+      scene.add(backLight);
+
+      // ========= COLORS =========
+      const C_L = 0xff6b6b;
+      const C_W = 0x6bffb8;
+      const C_H = 0xf6c90e;
+
+      const FACE_COLORS = [
+        new THREE.Color(0x1e3a5f), // right  +X
+        new THREE.Color(0x1e3a5f), // left   -X
+        new THREE.Color(0x6bffb8).multiplyScalar(0.35), // top    +Y
+        new THREE.Color(0x6bffb8).multiplyScalar(0.35), // bottom -Y
+        new THREE.Color(0x1a3350), // front  +Z
+        new THREE.Color(0x1a3350), // back   -Z
+      ];
+
+      // ========= BOX GROUP =========
+      const boxGroup = new THREE.Group();
+      scene.add(boxGroup);
+
+      let boxMesh, wireframeMesh;
+      let dimLines = new THREE.Group();
+      boxGroup.add(dimLines);
+
+      // sprite canvas helper
+      function makeLabel(text, color, bgColor) {
+        const cv = document.createElement('canvas');
+        cv.width = 256; cv.height = 128;
+        const ctx = cv.getContext('2d');
+        const r = 20;
+        ctx.clearRect(0,0,256,128);
+
+        // background pill
+        ctx.fillStyle = bgColor || 'rgba(15,27,45,0.88)';
+        ctx.beginPath();
+        ctx.moveTo(r,0); ctx.lineTo(256-r,0);
+        ctx.quadraticCurveTo(256,0,256,r);
+        ctx.lineTo(256,128-r);
+        ctx.quadraticCurveTo(256,128,256-r,128);
+        ctx.lineTo(r,128);
+        ctx.quadraticCurveTo(0,128,0,128-r);
+        ctx.lineTo(0,r);
+        ctx.quadraticCurveTo(0,0,r,0);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = color;
+        ctx.font = 'bold 72px Nunito, Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, 128, 64);
+
+        const tex = new THREE.CanvasTexture(cv);
+        const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+        const sprite = new THREE.Sprite(mat);
+        sprite.scale.set(0.9, 0.45, 1);
+        return sprite;
+      }
+
+      function buildBox() {
+        // remove old
+        if (boxMesh) boxGroup.remove(boxMesh);
+        if (wireframeMesh) boxGroup.remove(wireframeMesh);
+        dimLines.clear();
+
+        const geo = new THREE.BoxGeometry(L, H, W);
+
+        // per-face color
+        const materials = FACE_COLORS.map(c =>
+          new THREE.MeshPhongMaterial({ color: c, transparent: true, opacity: 0.82, shininess: 60 })
+        );
+        boxMesh = new THREE.Mesh(geo, materials);
+        boxGroup.add(boxMesh);
+
+        // wireframe
+        const wGeo = new THREE.EdgesGeometry(geo);
+        const wMat = new THREE.LineBasicMaterial({ color: 0xffffff, opacity: 0.5, transparent: true });
+        wireframeMesh = new THREE.LineSegments(wGeo, wMat);
+        boxGroup.add(wireframeMesh);
+
+        // ======= DIMENSION ANNOTATIONS =======
+        const hL = L/2, hW = W/2, hH = H/2;
+
+        // helper: draw a dashed line between two points
+        function addLine(p1, p2, color) {
+          const pts = [new THREE.Vector3(...p1), new THREE.Vector3(...p2)];
+          const lg = new THREE.BufferGeometry().setFromPoints(pts);
+          const lm = new THREE.LineBasicMaterial({ color, transparent: true, opacity: 0.85 });
+          const line = new THREE.Line(lg, lm);
+          dimLines.add(line);
+        }
+
+        // ---- Chiều dài (a) — bottom front edge, color red ----
+        addLine([-hL, -hH, hW], [hL, -hH, hW], C_L);
+        const lSpr = makeLabel(`a = ${L}`, '#ff6b6b');
+        lSpr.position.set(0, -hH - 0.52, hW + 0.55);
+        dimLines.add(lSpr);
+
+        // ---- Chiều rộng (b) — bottom right edge, color green ----
+        addLine([hL, -hH, -hW], [hL, -hH, hW], C_W);
+        const wSpr = makeLabel(`b = ${W}`, '#6bffb8');
+        wSpr.position.set(hL + 0.55, -hH - 0.52, 0);
+        dimLines.add(wSpr);
+
+        // ---- Chiều cao (c) — front right edge, color yellow ----
+        addLine([hL, -hH, hW], [hL, hH, hW], C_H);
+        const hSpr = makeLabel(`c = ${H}`, '#f6c90e');
+        hSpr.position.set(hL + 0.55, 0, hW + 0.55);
+        dimLines.add(hSpr);
+
+        // tick marks
+        function addTick(pos, axis, color) {
+          const t = 0.12;
+          const p = [...pos];
+          const p1 = [...p], p2 = [...p];
+          const oi = ['x','y','z'].indexOf(axis);
+          // perpendicular direction
+          const perp = oi === 0 ? 1 : 0;
+          p1[perp] -= t; p2[perp] += t;
+          addLine(p1, p2, color);
+        }
+        addTick([-hL, -hH-0.05, hW], 'x', C_L);
+        addTick([ hL, -hH-0.05, hW], 'x', C_L);
+        addTick([hL, -hH-0.05, -hW], 'z', C_W);
+        addTick([hL, -hH-0.05,  hW], 'z', C_W);
+        addTick([hL, -hH, hW], 'y', C_H);
+        addTick([hL,  hH, hW], 'y', C_H);
+      }
+
+      buildBox();
+
+      // ========= FORMULAS UPDATE =========
+      function updateFormulas() {
+        const V = (L * W * H).toFixed(1);
+        const S = (2*(L*W + W*H + L*H)).toFixed(1);
+        const Sbot = (L*W).toFixed(1);
+        const Sfront = (L*H).toFixed(1);
+        const Sside = (W*H).toFixed(1);
+
+        document.getElementById('res-vol').textContent   = `${V} đvtt`;
+        document.getElementById('res-sa').textContent    = `${S} đvdt`;
+        document.getElementById('res-bot').textContent   = `${Sbot} đvdt`;
+        document.getElementById('res-front').textContent = `${Sfront} đvdt`;
+        document.getElementById('res-side').textContent  = `${Sside} đvdt`;
+      }
+      updateFormulas();
+
+      // ========= SLIDERS =========
+      function updateSlider(el) {
+        const min = +el.min, max = +el.max, val = +el.value;
+        const pct = ((val - min)/(max - min)*100).toFixed(1)+'%';
+        el.style.setProperty('--p', pct);
+      }
+
+      function initSlider(id, valId, onChange) {
+        const el = document.getElementById(id);
+        const vEl = document.getElementById(valId);
+        updateSlider(el);
+        el.addEventListener('input', () => {
+          const v = +el.value;
+          vEl.textContent = v;
+          updateSlider(el);
+          onChange(v);
+          buildBox();
+          updateFormulas();
+        });
+      }
+
+      initSlider('slider-l', 'val-l', v => L = v);
+      initSlider('slider-w', 'val-w', v => W = v);
+      initSlider('slider-h', 'val-h', v => H = v);
+
+      // ========= SSE from MPU =========
+      const yawEl   = document.getElementById('yaw');
+      const pitchEl = document.getElementById('pitch');
+      const rollEl  = document.getElementById('roll');
+
+      try {
+        const source = new EventSource('/events');
+        source.addEventListener('data', function(event) {
+          const d = JSON.parse(event.data);
+          const q = new THREE.Quaternion(d.y, d.z, d.x, d.w);
+          q.normalize();
+          boxGroup.quaternion.copy(q);
+
+          const euler = new THREE.Euler().setFromQuaternion(q, 'YXZ');
+          yawEl.textContent   = THREE.MathUtils.radToDeg(euler.y).toFixed(1) + '°';
+          pitchEl.textContent = THREE.MathUtils.radToDeg(euler.x).toFixed(1) + '°';
+          rollEl.textContent  = THREE.MathUtils.radToDeg(euler.z).toFixed(1) + '°';
+        });
+      } catch(e) {}
+
+      // ========= ANIMATE =========
+      let t = 0;
+      function animate() {
+        requestAnimationFrame(animate);
+        t += 0.008;
+        // gentle auto-rotate when no MPU (stops after first SSE)
+        renderer.render(scene, camera);
+      }
+      animate();
+
+    })();
+    </script>
+  </body>
+</html>
